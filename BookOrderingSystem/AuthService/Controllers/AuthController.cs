@@ -19,8 +19,11 @@ namespace AuthService.Controllers
 
         [HttpPost("register")]
         [AllowAnonymous]
-        public async Task<IActionResult> Register(
-            RegisterRequestDto dto)
+        //[AllowAnonymous] - is used to allow unauthenticated users to access specific endpoints.
+        //here when user sends register request,
+        // this Register method receives the request and calls the service method,
+        // to handle the bussiness logic.
+        public async Task<IActionResult> Register(RegisterRequestDto dto)
         {
             var result = await _authService.RegisterAsync(dto);
 
@@ -29,6 +32,7 @@ namespace AuthService.Controllers
 
         [HttpPost("login")]
         [AllowAnonymous]
+        // here i created the method to receive the email and password and calls the service.
         public async Task<IActionResult> Login(LoginRequestDto dto)
         {
             var result = await _authService.LoginAsync(dto);
@@ -38,6 +42,7 @@ namespace AuthService.Controllers
 
         [HttpPost("refresh")]
         [AllowAnonymous]
+        // here i created the method when the acess token expires it is used to generate new access token by using this token.
         public async Task<IActionResult> RefreshToken(
             RefreshTokenRequestDto dto)
         {
