@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37906.3 d17.14
+VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthService", "AuthService\AuthService.csproj", "{E46B4263-CD61-493E-96FF-D909F5D66B10}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookService", "BookService\BookService.csproj", "{B9409F46-D87E-4E5A-8F10-D1AD0AA2A9A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderService", "OrderService\OrderService.csproj", "{EC7F3762-9F85-4572-8591-856AFC93B2AE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{B9409F46-D87E-4E5A-8F10-D1AD0AA2A9A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B9409F46-D87E-4E5A-8F10-D1AD0AA2A9A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B9409F46-D87E-4E5A-8F10-D1AD0AA2A9A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC7F3762-9F85-4572-8591-856AFC93B2AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC7F3762-9F85-4572-8591-856AFC93B2AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC7F3762-9F85-4572-8591-856AFC93B2AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC7F3762-9F85-4572-8591-856AFC93B2AE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
