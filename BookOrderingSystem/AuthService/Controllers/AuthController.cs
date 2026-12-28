@@ -11,10 +11,14 @@ namespace AuthService.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;
+        private readonly IJwtService _jwtService;
+        private readonly IConfiguration _configuration;
 
-        public AuthController(IAuthService authService)
+        public AuthController(IAuthService authService,IJwtService jwtService,IConfiguration configuration)
         {
             _authService = authService;
+            _jwtService = jwtService;
+            _configuration = configuration;
         }
 
         [HttpPost("register")]
@@ -59,6 +63,37 @@ namespace AuthService.Controllers
             await _authService.LogoutAsync(dto);
 
             return Ok(new { message = "Logged out successfully." });
+        }
+
+        [HttpPost("service-token")]
+        [AllowAnonymous]
+        public IActionResult GetServiceToken(ServiceTokenRequestDto dto)
+        {
+            var clientId =
+                _configuration["ServiceAuthentication:ClientId"];
+
+            var clientSecret =
+                _configuration["ServiceAuthentication:ClientSecret"];
+
+            if (string.IsNullOrWhiteSpace(clientId) || string.IsNullOrWhiteSpace(clientSecret))
+            {
+                return StatusCode(500,
+                    "Service authentication is not configured.");
+            }
+
+            if (dto.ClientId != clientId ||
+                dto.ClientSecret != clientSecret)
+            {
+                return Unauthorized("Invalid service credentials.");
+            }
+
+            var token = _jwtService.GenerateServiceToken("OrderService");
+
+            return Ok(new
+            {
+                accessToken = token,
+                expiresIn = 300
+            });
         }
     }
 }

@@ -19,18 +19,33 @@ namespace OrderService.Controllers
             _orderService = orderService;
         }
 
-        [HttpPost]
-        public async Task<IActionResult> CreateOrder(
-            CreateOrderDto dto)
+        //here i created the private method to get the userId
+        private int? GetUserId()
         {
             var userIdValue = User.FindFirstValue(
                 ClaimTypes.NameIdentifier);
 
-            if (!int.TryParse(userIdValue, out var userId))
+            if (int.TryParse(userIdValue, out var userId))
+                return userId;
+
+            return null;
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateOrder(
+            CreateOrderDto dto)
+        {
+            
+
+            var userId = GetUserId();
+            //var userIdValue = User.FindFirstValue(
+            //    ClaimTypes.NameIdentifier);
+
+            if (userId == null)
                 return Unauthorized();
 
             var result = await _orderService.CreateOrderAsync(
-                userId, dto);
+                userId.Value, dto);
 
             return CreatedAtAction(
                 nameof(GetOrderById),
@@ -41,14 +56,16 @@ namespace OrderService.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetOrderById(int id)
         {
-            var userIdValue = User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
+            //var userIdValue = User.FindFirstValue(
+            //    ClaimTypes.NameIdentifier);
 
-            if (!int.TryParse(userIdValue, out var userId))
+            //if (!int.TryParse(userIdValue, out var userId))
+            //    return Unauthorized();
+            var userId = GetUserId();
+            if (userId == null)
                 return Unauthorized();
-
             var result = await _orderService.GetOrderByIdAsync(
-                id, userId);
+                id, userId.Value);
 
             if (result == null)
                 return NotFound("Order not found.");
@@ -59,13 +76,14 @@ namespace OrderService.Controllers
         [HttpGet("my-orders")]
         public async Task<IActionResult> GetMyOrders()
         {
-            var userIdValue = User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
+            //var userIdValue = User.FindFirstValue(
+            //    ClaimTypes.NameIdentifier);
 
-            if (!int.TryParse(userIdValue, out var userId))
+            //if (!int.TryParse(userIdValue, out var userId))
+            var userId = GetUserId();
                 return Unauthorized();
 
-            var result = await _orderService.GetMyOrdersAsync(userId);
+            var result = await _orderService.GetMyOrdersAsync(userId.Value);
 
             return Ok(result);
         }
