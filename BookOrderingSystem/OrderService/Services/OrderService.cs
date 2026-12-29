@@ -19,7 +19,7 @@ namespace OrderService.Services
             _bookApiClient = bookApiClient;
         }
 
-        public async Task<OrderResponseDto> CreateOrderAsync(int userId,CreateOrderDto dto)
+        public async Task<OrderResponseDto> CreateOrderAsync(int userId,CreateOrderDto dto, CancellationToken cancellationToken)
         {
             if (dto.Items == null || dto.Items.Count == 0)
                 throw new ArgumentException("Order must contain at least one book.");
@@ -47,7 +47,7 @@ namespace OrderService.Services
                 foreach (var item in dto.Items)
                 {
                     // Step 1: Get actual book details.
-                    var book = await _bookApiClient.GetBookByIdAsync(item.BookId);
+                    var book = await _bookApiClient.GetBookByIdAsync(item.BookId, cancellationToken);
 
                     if (book == null)
                         throw new KeyNotFoundException(
@@ -61,7 +61,8 @@ namespace OrderService.Services
                     // Step 3: Reserve stock in BookService.
                     var reserved = await _bookApiClient.ReserveStockAsync(
                         item.BookId,
-                        item.Quantity);
+                        item.Quantity,
+                        cancellationToken);
 
                     if (!reserved)
                         throw new InvalidOperationException(
@@ -98,18 +99,17 @@ namespace OrderService.Services
                 {
                     await _bookApiClient.ReleaseStockAsync(
                         item.BookId,
-                        item.Quantity);
+                        item.Quantity,
+                        cancellationToken);
                 }
 
                 throw;
             }
         }
 
-        public async Task<OrderResponseDto?> GetOrderByIdAsync(
-            int orderId,
-            int userId)
+        public async Task<OrderResponseDto?> GetOrderByIdAsync(int orderId,int userId, CancellationToken cancellationToken = default)
         {
-            var order = await _repository.GetOrderByIdAsync(orderId);
+            var order = await _repository.GetOrderByIdAsync(orderId, cancellationToken);
 
             if (order == null || order.UserId != userId)
                 return null;
@@ -118,9 +118,9 @@ namespace OrderService.Services
         }
 
         public async Task<List<OrderResponseDto>> GetMyOrdersAsync(
-            int userId)
+            int userId, CancellationToken cancellationToken = default)
         {
-            var orders = await _repository.GetOrdersByUserIdAsync(userId);
+            var orders = await _repository.GetOrdersByUserIdAsync(userId, cancellationToken);
 
             return orders.Select(MapToResponse).ToList();
         }

@@ -32,8 +32,7 @@ namespace OrderService.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateOrder(
-            CreateOrderDto dto)
+        public async Task<IActionResult> CreateOrder( CreateOrderDto dto, CancellationToken cancellationToken)
         {
             
 
@@ -45,7 +44,7 @@ namespace OrderService.Controllers
                 return Unauthorized();
 
             var result = await _orderService.CreateOrderAsync(
-                userId.Value, dto);
+                userId.Value, dto, cancellationToken);
 
             return CreatedAtAction(
                 nameof(GetOrderById),
@@ -81,6 +80,7 @@ namespace OrderService.Controllers
 
             //if (!int.TryParse(userIdValue, out var userId))
             var userId = GetUserId();
+            if (userId == null)
                 return Unauthorized();
 
             var result = await _orderService.GetMyOrdersAsync(userId.Value);

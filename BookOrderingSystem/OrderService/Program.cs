@@ -32,6 +32,16 @@ builder.Services.AddHttpClient<IBookApiClient, BookApiClient>(
             builder.Configuration["ServiceUrls:BookService"]!);
     });
 
+// AuthService communication
+builder.Services.AddHttpClient("AuthService", client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ServiceUrls:AuthService"]!);
+});
+
+// Service Token Provider
+builder.Services.AddScoped<IServiceTokenProvider, ServiceTokenProvider>();
+
 // JWT validation
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT Key missing.");
