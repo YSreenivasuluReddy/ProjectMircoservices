@@ -91,9 +91,7 @@ namespace BookService.Controllers
         //here Authorize policy checks whether the caller is an authenticated OrderService.
         [HttpPost("{id:int}/reserve-stock")]
         [Authorize(Policy = "BookStockService")]
-        public async Task<IActionResult> ReserveStock(
-            int id,
-            [FromBody] StockRequestDto dto)
+        public async Task<IActionResult> ReserveStock(int id,[FromBody] StockRequestDto dto)
         {
             bool reserved = await _bookService.ReserveStockAsync(
                 id, dto.Quantity);
@@ -110,9 +108,7 @@ namespace BookService.Controllers
         // POST: api/books/1/release-stock
         [HttpPost("{id:int}/release-stock")]
         [Authorize(Policy = "BookStockService")]
-        public async Task<IActionResult> ReleaseStock(
-            int id,
-            [FromBody] StockRequestDto dto)
+        public async Task<IActionResult> ReleaseStock(int id,[FromBody] StockRequestDto dto)
         {
             bool released = await _bookService.ReleaseStockAsync(
                 id, dto.Quantity);

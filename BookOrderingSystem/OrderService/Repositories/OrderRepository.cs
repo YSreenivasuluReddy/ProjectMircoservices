@@ -14,34 +14,35 @@ namespace OrderService.Repositories
             _context = context;
         }
 
-        public async Task<Order> CreateOrderAsync(Order order)
+        public async Task<Order> CreateOrderAsync(Order order, CancellationToken cancellationToken = default)
         {
-            await _context.Orders.AddAsync(order);
+            await _context.Orders.AddAsync(order, cancellationToken);
 
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
 
             return order;
         }
 
-        public async Task<Order?> GetOrderByIdAsync(int orderId)
+        public async Task<Order?> GetOrderByIdAsync(int orderId,CancellationToken cancellationToken = default)
         {
             return await _context.Orders
                 .Include(x => x.OrderItems)
-                .FirstOrDefaultAsync(x => x.OrderId == orderId);
+                .FirstOrDefaultAsync(x => x.OrderId == orderId, cancellationToken);
         }
 
-        public async Task<List<Order>> GetOrdersByUserIdAsync(int userId)
+        public async Task<List<Order>> GetOrdersByUserIdAsync(int userId, CancellationToken cancellationToken = default)
         {
             return await _context.Orders
                 .Include(x => x.OrderItems)
                 .Where(x => x.UserId == userId)
                 .OrderByDescending(x => x.CreatedDate)
-                .ToListAsync();
+                .ToListAsync(cancellationToken);
         }
 
-        public async Task UpdateOrderAsync(Order order)
+        public async Task UpdateOrderAsync(Order order, CancellationToken cancellationToken = default)
         {
-            await _context.SaveChangesAsync();
+            _context.Orders.Update(order);
+            await _context.SaveChangesAsync(cancellationToken);
         }
     }
 }
