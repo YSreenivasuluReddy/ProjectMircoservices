@@ -98,7 +98,7 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+//builder.Services.AddOpenApi();
 
 builder.Services.AddEndpointsApiExplorer();
 
@@ -156,7 +156,11 @@ if (app.Environment.IsDevelopment())
 //}
 
 app.UseHttpsRedirection();
+//used to serve the images from the wwwroot folder
+app.UseStaticFiles();
 app.UseCors("AllowAngular");
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

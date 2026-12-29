@@ -19,11 +19,13 @@ namespace AuthService.Services
         // Generate a new refresh token
         public async Task<string> GenerateRefreshTokenAsync(int userId)
         {
+            //here i created one variable to store the token comes from the GenerateSecureToken();
             var rawToken = GenerateSecureToken();
 
             var refreshToken = new RefreshToken
             {
                 UserId = userId,
+                //here it gets the algorithm random token.
                 TokenHash = HashToken(rawToken),
                 CreatedAt = DateTime.UtcNow,
                 ExpiresAt = DateTime.UtcNow.AddDays(7)

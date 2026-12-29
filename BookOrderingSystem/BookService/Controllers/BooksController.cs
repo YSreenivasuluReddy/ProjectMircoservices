@@ -84,10 +84,11 @@ namespace BookService.Controllers
             return Ok(new { Message = "Book deleted successfully." });
         }
 
-        // These stock endpoints should be restricted to trusted service-to-service
-        // callers in a production system. Do not expose them to ordinary customers.
 
         // POST: api/books/1/reserve-stock
+        //here {id} is dynamic value that represents the book id.
+        // int is used to specify that the id parameter should be an integer.
+        //here Authorize policy checks whether the caller is an authenticated OrderService.
         [HttpPost("{id:int}/reserve-stock")]
         [Authorize(Policy = "BookStockService")]
         public async Task<IActionResult> ReserveStock(

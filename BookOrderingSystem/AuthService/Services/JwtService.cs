@@ -51,5 +51,33 @@ namespace AuthService.Services
             return DateTime.UtcNow.AddMinutes(
                 _jwtSettings.ExpiryMinutes);
         }
+
+        // here service JWT generation.
+        public string GenerateServiceToken(string serviceName)
+        {
+            var claims = new List<Claim>
+            {
+                new Claim("service", serviceName)
+            };
+
+            var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_jwtSettings.Key));
+
+            var credentials = new SigningCredentials(
+                key,
+                SecurityAlgorithms.HmacSha256);
+
+            var expiry = DateTime.UtcNow.AddMinutes(5);
+
+            var token = new JwtSecurityToken(
+                issuer: _jwtSettings.Issuer,
+                audience: _jwtSettings.Audience,
+                claims: claims,
+                expires: expiry,
+                signingCredentials: credentials);
+
+            //here it convert the serilised token into string value
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
     }
 }

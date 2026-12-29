@@ -158,6 +158,7 @@ namespace AuthService.Services
                 Email = user.Email,
 
                 Role = user.Role
+                
             };
         }
     }
