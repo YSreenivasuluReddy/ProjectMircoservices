@@ -32,6 +32,7 @@ namespace OrderService.Services
             //here i get the content in json format and return the book response dto.
             return await response.Content.ReadFromJsonAsync<BookResponseDto>(cancellationToken: cancellationToken);
         }
+        //10 stock - 2 order
         public async Task<bool> ReserveStockAsync( int bookId, int quantity,CancellationToken cancellationToken = default)
         {
             //here i create the stock request dto to send the quantity of the book to reserve.
@@ -41,7 +42,7 @@ namespace OrderService.Services
             };
 
             //here find the book by id and reserve the stock of the book.
-            var response = await _httpClient.PostAsJsonAsync($"api/books/{bookId}/reserve-stock",request,cancellationToken);
+            var response = await _httpClient.PostAsJsonAsync($"api/Books/{bookId}/reserve-stock",request,cancellationToken);
 
             return response.IsSuccessStatusCode;
         }
@@ -54,7 +55,7 @@ namespace OrderService.Services
             };
 
             //here find the book by id and release the stock of the book.
-            var response = await _httpClient.PostAsJsonAsync($"api/books/{bookId}/release-stock",request,cancellationToken);
+            var response = await _httpClient.PostAsJsonAsync($"api/Books/{bookId}/release-stock",request,cancellationToken);
 
             return response.IsSuccessStatusCode;
         }

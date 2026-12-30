@@ -50,8 +50,18 @@ namespace OrderService.Services
                 ClientSecret = clientSecret
             };
 
+            Console.WriteLine("1. GetServiceTokenAsync STARTED");
+
+            //var client = _httpClientFactory.CreateClient("AuthService");
+
+            Console.WriteLine("2. AuthService URL: " + client.BaseAddress);
+
+            Console.WriteLine("3. Sending service token request");
+
             // create and sends the request to AuthService
             var response = await client.PostAsJsonAsync("api/auth/service-token",request,cancellationToken);
+
+            Console.WriteLine("4. AuthService Status: " + response.StatusCode);
 
             response.EnsureSuccessStatusCode();
 
