@@ -138,11 +138,6 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
-// RequestLogging is outermost so it can log the final status code.
-app.UseMiddleware<RequestLoggingMiddleware>();
-
-// Handles unhandled exceptions from downstream middleware/endpoints.
-app.UseMiddleware<GlobalExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -150,6 +145,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// RequestLogging is outermost so it can log the final status code.
+app.UseMiddleware<RequestLoggingMiddleware>();
+
+// Handles unhandled exceptions from downstream middleware/endpoints.
+app.UseMiddleware<GlobalExceptionMiddleware>();
 //if (app.Environment.IsDevelopment())
 //{
 //    app.MapOpenApi();

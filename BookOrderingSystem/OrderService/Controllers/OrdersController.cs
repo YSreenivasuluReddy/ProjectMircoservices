@@ -31,7 +31,7 @@ namespace OrderService.Controllers
             return null;
         }
 
-        [HttpPost]
+        [HttpPost("createOrder")]
         public async Task<IActionResult> CreateOrder( CreateOrderDto dto, CancellationToken cancellationToken)
         {
             
@@ -52,7 +52,7 @@ namespace OrderService.Controllers
                 result);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("GetOrderByid/{id}")]
         public async Task<IActionResult> GetOrderById(int id)
         {
             //var userIdValue = User.FindFirstValue(
